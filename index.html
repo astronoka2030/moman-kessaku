@@ -23,9 +23,9 @@
             --border-color: #e2e8f0;
             --primary-blue: #2563eb;
             
-            /* レア度・品質別カラー（金品の枠を明るいイエローに変更） */
+            /* レア度・品質別カラー */
             --rarity-red: #ef4444;
-            --rarity-yellow: #eab308; /* ←ここを明るいイエローに変更しました */
+            --rarity-yellow: #eab308;
             --rarity-purple: #9333ea;
             --rarity-cyan: #0891b2;
         }
@@ -227,24 +227,14 @@
             border-bottom: none;
         }
 
-        /* 1列目（所持/星）のみ固定 */
-        th.sticky-col1, td.sticky-col1 {
-            position: sticky;
-            left: 0;
-            z-index: 10;
+        /* 1列目（所持/星）の固定解除 */
+        th.col-own, td.col-own {
             width: 85px;
             min-width: 85px;
             max-width: 85px;
-            box-shadow: 3px 0 5px rgba(0,0,0,0.05);
         }
 
-        th.sticky-col1 {
-            background: #334155;
-            z-index: 11;
-        }
-
-        td.sticky-col1 {
-            background: #ffffff;
+        td.col-own {
             padding: 4px 6px;
         }
 
@@ -278,10 +268,10 @@
         }
 
         /* 左端のカラーライン */
-        tr.r-red td.sticky-col1 { border-left: 4px solid var(--rarity-red); }
-        tr.r-yellow td.sticky-col1 { border-left: 4px solid var(--rarity-yellow); }
-        tr.r-purple td.sticky-col1 { border-left: 4px solid var(--rarity-purple); }
-        tr.r-cyan td.sticky-col1 { border-left: 4px solid var(--rarity-cyan); }
+        tr.r-red td.col-own { border-left: 4px solid var(--rarity-red); }
+        tr.r-yellow td.col-own { border-left: 4px solid var(--rarity-yellow); }
+        tr.r-purple td.col-own { border-left: 4px solid var(--rarity-purple); }
+        tr.r-cyan td.col-own { border-left: 4px solid var(--rarity-cyan); }
 
         .col-combo {
             font-weight: 700;
@@ -392,7 +382,7 @@
     <table>
         <thead>
             <tr>
-                <th class="sticky-col1">所持/星</th>
+                <th class="col-own">所持/星</th>
                 <th style="width: 14%;">組合せ名</th>
                 <th style="width: 26%;">効果</th>
                 <th class="col-timing">発動</th>
@@ -406,7 +396,7 @@
 </div>
 
 <script>
-// ゲーム内画面に完全に合わせた初期並び順（全42件）
+// ゲーム内画面に完全に合わせた初期並び順（全43件）
 const allData = [
     { id: "c1", name: "歴史に名を刻む", rarity: "red", timingCategory: "開戦時", timingMain: "戦闘開始時", timingSub: "", effectTpl: "最大体力の{val}%分のシールド値を獲得", baseVal: 20, addVal: 10, starAdd: "+10%", max: "110%", items: [{ name: "史記", color: "red" }, { name: "資治通鑑", color: "red" }] },
     { id: "c22", name: "孤忠の異聞", rarity: "red", timingCategory: "パッシブ", timingMain: "パッシブ", timingSub: "", effectTpl: "味方のダメージバフ+{val}%", baseVal: 20, addVal: 10, starAdd: "+10%", max: "110%", items: [{ name: "聊斎志異", color: "red" }, { name: "祭姪文稿", color: "red" }] },
@@ -423,7 +413,8 @@ const allData = [
     { id: "c21", name: "文才墨酔", rarity: "red", timingCategory: "ターン", timingMain: "毎ターン{val}%", timingSub: "確率は発動", effectTpl: "味方のデバフを1つ解除（傑作デバフ除く）", baseVal: 20, addVal: 7, starAdd: "+7%", max: "83%", items: [{ name: "出師表", color: "red" }, { name: "楚辞", color: "red" }] },
     { id: "c31", name: "文武両道", rarity: "red", timingCategory: "パッシブ", timingMain: "パッシブ", timingSub: "", effectTpl: "味方のダメージ軽減+{val}%", baseVal: 20, addVal: 10, starAdd: "+10%", max: "110%", items: [{ name: "三十六計", color: "red" }, { name: "蘭亭序", color: "red" }] },
     { id: "c27", name: "戦略兵鑑", rarity: "red", timingCategory: "パッシブ", timingMain: "パッシブ", timingSub: "", effectTpl: "味方のダメージバフ+{val}%", baseVal: 20, addVal: 10, starAdd: "+10%", max: "110%", items: [{ name: "三国志演義", color: "red" }, { name: "孫子兵法", color: "red" }] },
-    { id: "c35", name: "史詩流芳(※未解放)", rarity: "red", timingCategory: "パッシブ", timingMain: "パッシブ", timingSub: "", effectTpl: "味方のダメージ軽減+{val}%", baseVal: 20, addVal: 10, starAdd: "+10%", max: "110%", items: [{ name: "後漢書", color: "red" }, { name: "？？？", color: "red" }] },
+    { id: "c35", name: "史詩流芳(※未解放)", rarity: "red", timingCategory: "パッシブ", timingMain: "パッシブ", timingSub: "", effectTpl: "味方のダメージ軽減+{val}%", baseVal: 20, addVal: 10, starAdd: "+10%", max: "110%", items: [{ name: "後漢書", color: "red" }, { name: "？？？(※未解放)", color: "red" }] },
+    { id: "c43", name: "文脈長昭(※未解放)", rarity: "red", timingCategory: "パッシブ", timingMain: "パッシブ", timingSub: "", effectTpl: "味方のダメージバフ+{val}%", baseVal: 20, addVal: 10, starAdd: "+10%", max: "110%", items: [{ name: "明史", color: "red" }, { name: "？？？(※未解放)", color: "red" }] },
     { id: "c41", name: "詩歌管弦", rarity: "yellow", timingCategory: "条件", timingMain: "最大HP超え", timingSub: "回復時", effectTpl: "超過分の{val}%をシールド値に変換", baseVal: 10, addVal: 5, starAdd: "+5%", max: "55%", items: [{ name: "孔雀東南飛", color: "yellow" }, { name: "木欄詩", color: "yellow" }, { name: "春江花月夜", color: "purple" }, { name: "待ち伏せ", color: "purple" }] },
     { id: "c8", name: "天下を制す", rarity: "yellow", timingCategory: "開戦時", timingMain: "戦闘開始時", timingSub: "", effectTpl: "敵の最終的な総ダメージ軽減効果-{val}%", baseVal: 12, addVal: 3, starAdd: "-3%", max: "-39%", items: [{ name: "漢書", color: "yellow" }, { name: "天工開物", color: "yellow" }, { name: "水経注", color: "yellow" }, { name: "戦国策", color: "yellow" }] },
     { id: "c7", name: "諸子の聖言", rarity: "yellow", timingCategory: "開戦時", timingMain: "戦闘開始時", timingSub: "", effectTpl: "敵の最終的な総ダメージバフ効果-{val}%", baseVal: 12, addVal: 3, starAdd: "-3%", max: "-39%", items: [{ name: "世説新語", color: "yellow" }, { name: "孟子", color: "yellow" }, { name: "荘子", color: "yellow" }, { name: "墨子", color: "yellow" }] },
@@ -554,7 +545,7 @@ function render() {
         const itemsHtml = item.items.map(i => `<span class="item-tag c-${i.color}">${i.name}</span>`).join(' / ');
 
         tr.innerHTML = `
-            <td class="sticky-col1">
+            <td class="col-own">
                 <div class="own-control">
                     <input type="checkbox" class="own-checkbox" data-id="${item.id}" ${st.owned ? 'checked' : ''}>
                     <input type="number" class="star-input" data-id="${item.id}" value="${st.star}" min="1" max="10">
